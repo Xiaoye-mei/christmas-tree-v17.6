@@ -167,6 +167,19 @@
   </button>
   <input id="photoInput" type="file" accept="image/*" multiple hidden>
   <div id="toast"></div>
+  <!-- 默认挂上树的照片：想换成自己的，只改这里的 src（图片放同目录或 photos/ 下） -->
+  <div id="photoPool" style="display:none" aria-hidden="true">
+    <img src="photos/p1.jpg" alt="">
+    <img src="photos/p2.jpg" alt="">
+    <img src="photos/p3.jpg" alt="">
+    <img src="photos/p4.jpg" alt="">
+    <img src="photos/p5.jpg" alt="">
+    <img src="photos/p6.jpg" alt="">
+    <img src="photos/p7.jpg" alt="">
+    <img src="photos/p8.jpg" alt="">
+    <img src="photos/p9.jpg" alt="">
+    <img src="photos/p10.jpg" alt="">
+  </div>
   <div class="ver">christmas-tree · v17.6</div>
   <div id="err">当前浏览器不支持 WebGL，<br>无法渲染这棵 3D 点云圣诞树。<br>请换用 Chrome / Edge / Safari 最新版打开。</div>
 </div>
@@ -656,7 +669,7 @@ function drawSnow(dt) {
 }
 
 /* ---------- 照片相框：挂在树上的照片，跟着树一起转 ---------- */
-const PHOTO_MAX = 6;                 // 最多挂 6 张，再多会挤
+const PHOTO_MAX = 12;                // 最多挂 12 张，再多会挤
 const photos = [];                   // {img, h, theta, phase}
 const STORE_KEY = 'xmas-tree-photos-v1';
 
@@ -676,7 +689,7 @@ function toast(msg) {
 function layoutPhotos() {
   const n = photos.length;
   photos.forEach((p, i) => {
-    p.h = n === 1 ? 0.40 : 0.14 + 0.68 * (i + 0.5) / n;
+    p.h = n === 1 ? 0.40 : 0.16 + 0.60 * (i + 0.5) / n;
     p.theta = i * 2.39996;           // ≈137.5°，螺旋分布
     if (p.phase === undefined) p.phase = Math.random() * TAU;
   });
@@ -738,7 +751,7 @@ function drawPhotos(now) {
   const list = photos
     .map(p => {
       const y = CFG.TREE_HEIGHT * p.h + 0.2 + Math.sin(now * 0.0007 + p.phase) * 0.09;
-      const baseR = Math.pow(1 - p.h, 1.1) * 4.3 + 1.15;
+      const baseR = Math.pow(1 - p.h, 1.1) * 4.3 + 1.0;
       const x = Math.cos(p.theta) * baseR, z = Math.sin(p.theta) * baseR;
       const xz = x * ca - z * sa, zz = x * sa + z * ca;
       const yp = y * cosP - zz * sinP - CFG.CAM_HEIGHT;
@@ -757,9 +770,9 @@ function drawPhotos(now) {
     const sy = H * 0.5 - yp * f;
     if (sx < -120 || sx > W + 120 || sy < -120 || sy > H + 120) continue;
 
-    const size = clamp(82 * (focal / 567) * (13 / zp), 30, 300);
+    const size = clamp(54 * (focal / 567) * (13 / zp), 24, 220);
     // 转到树后侧时压暗一点，形成前后层次
-    const depthA = zp > CFG.CAM_DIST ? 0.58 : 1;
+    const depthA = zp > CFG.CAM_DIST ? 0.66 : 1;
     // 靠近画面边缘时轻微淡出
     const edge = clamp(Math.min(sx, W - sx, sy, H - sy) / 90, 0, 1);
     const alpha = depthA * edge * 0.96;
@@ -837,6 +850,19 @@ photoInput.addEventListener('change', () => {
   });
 });
 
+// 页面里预置的照片（#photoPool 中的 <img>），加载完就挂到树上
+function loadPoolPhotos() {
+  const pool = document.getElementById('photoPool');
+  if (!pool) return;
+  const imgs = Array.from(pool.querySelectorAll('img'));
+  imgs.slice(0, PHOTO_MAX).forEach(img => {
+    if (img.complete && img.naturalWidth) addPhotoFromImage(img);
+    else img.addEventListener('load', () => {
+      if (photos.length < PHOTO_MAX && !photos.some(p => p.img === img)) addPhotoFromImage(img);
+    }, { once: true });
+  });
+}
+
 // 链接参数：?photo=照片1.jpg,照片2.jpg（可放同目录文件或可跨域图片链接）
 const QS_PHOTO = QS.get('photo') || QS.get('img');
 if (QS_PHOTO) {
@@ -844,6 +870,7 @@ if (QS_PHOTO) {
     .slice(0, PHOTO_MAX)
     .forEach(addPhotoFromUrl);
 } else {
+  loadPoolPhotos();
   loadStoredPhotos();
 }
 
