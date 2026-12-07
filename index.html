@@ -11,7 +11,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #02040a;
+    background: #140a10;
     -webkit-tap-highlight-color: transparent;
   }
   body {
@@ -26,7 +26,7 @@
   .vignette {
     position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(ellipse 70% 55% at 50% 58%, rgba(20,50,110,.30) 0%, rgba(6,12,28,0) 62%),
+      radial-gradient(ellipse 70% 55% at 50% 58%, rgba(120,45,70,.28) 0%, rgba(28,8,14,0) 62%),
       radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 38%, rgba(0,0,0,.55) 76%, rgba(0,0,0,.94) 100%);
   }
 
@@ -49,7 +49,7 @@
     line-height: 1.05;
     letter-spacing: .04em;
     color: #fff;
-    text-shadow: 0 0 18px rgba(150, 195, 255, .45), 0 0 60px rgba(90, 140, 220, .28);
+    text-shadow: 0 0 18px rgba(255, 190, 215, .45), 0 0 60px rgba(230, 120, 165, .30);
     font-weight: 600;
   }
   .to {
@@ -192,7 +192,7 @@
     padding: 24px; color: rgba(255,255,255,.72);
     font-family: -apple-system, "PingFang SC", Arial, sans-serif;
     font-size: 14px; line-height: 1.9; z-index: 9;
-    background: #02040a;
+    background: #140a10;
   }
 
   /* 竖屏：标题上移一点，字号收一档 */
@@ -346,19 +346,19 @@ function genTree() {
     const dim = shell ? 1 : 0.55;
     const pick = Math.random();
     let r, g, b, sz, tw;
-    if (pick < 0.018) {          // 暖金点缀
-      r = 255; g = 178 + rndi(-10, 18); b = 92 + rndi(0, 26);
+    if (pick < 0.03) {           // 暖金点缀
+      r = 255; g = 196 + rndi(-8, 18); b = 132 + rndi(0, 30);
       sz = uni(0.95, 1.3) * dim; tw = 0.8;
-    } else if (pick < 0.048) {   // 白色灯珠
-      r = 232; g = 242; b = 255;
+    } else if (pick < 0.055) {   // 白色灯珠
+      r = 255; g = 246; b = 250;
       sz = uni(0.95, 1.35); tw = 1.0;
-    } else if (pick < 0.20) {    // 亮蓝
-      r = 88 + 44 * dim; g = 144 + 36 * dim; b = 232;
-      sz = uni(0.75, 1.05); tw = uni(0.15, 0.45);
-    } else {                     // 主体蓝
-      const k = uni(0.35, 1) * dim;
-      r = 24 + 48 * k; g = 62 + 76 * k; b = 138 + 74 * k;
-      sz = uni(0.8, 1.15); tw = uni(0.05, 0.22);
+    } else if (pick < 0.30) {    // 亮粉
+      r = 255; g = 176 + 26 * dim; b = 206 + 12 * dim;
+      sz = uni(0.8, 1.1); tw = uni(0.15, 0.45);
+    } else {                     // 主体浅粉
+      const k = uni(0.4, 1) * dim;
+      r = 238 + 18 * k; g = 112 + 52 * k; b = 152 + 44 * k;
+      sz = uni(0.85, 1.2); tw = uni(0.05, 0.24);
     }
     push(x, y, z, r, g, b, sz, tw);
   }
@@ -386,9 +386,9 @@ function genGarland() {
   }
   function p_(x, y, z) {
     const k = rnd();
-    if (k < 0.45) push(x, y, z, 246, 168, 66, uni(1.3, 1.75), 0.9);
-    else if (k < 0.8) push(x, y, z, 255, 196, 108, uni(1.1, 1.5), 0.7);
-    else push(x, y, z, 255, 250, 232, uni(1.5, 2.2), 1.0);
+    if (k < 0.45) push(x, y, z, 255, 198, 158, uni(1.15, 1.55), 0.9);
+    else if (k < 0.8) push(x, y, z, 255, 214, 186, uni(1.0, 1.4), 0.7);
+    else push(x, y, z, 255, 246, 238, uni(1.4, 2.0), 1.0);
   }
 }
 
@@ -400,16 +400,16 @@ function genGround() {
     const th = rnd() * TAU;
     const x = Math.cos(th) * r, z = Math.sin(th) * r;
     const k = rnd();
-    if (k < 0.3) push(x, -0.22, z, 255, 226, 190, 0.95, 0.5);
-    else push(x, -0.22, z, 150, 185, 235, 0.8, 0.2);
+    if (k < 0.3) push(x, -0.22, z, 255, 214, 226, 0.95, 0.5);
+    else push(x, -0.22, z, 232, 178, 196, 0.8, 0.2);
   }
 }
 
 function genSky() {
   for (let i = 0; i < CFG.SKY_POINTS; i++) {
     const x = uni(-20, 20), z = uni(-20, 20), y = uni(6, 22);
-    const c = rndi(200, 255);
-    push(x, y, z, c, c, 255, 0.75, 0.65);
+    const c = rndi(210, 255);
+    push(x, y, z, c, c * 0.9, c * 0.94, 0.75, 0.65);
   }
 }
 
@@ -423,7 +423,7 @@ function genStar() {
     const r = d * (0.5 + spike);
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
     const y = top + gauss(0, 0.06);
-    push(x, y, z, 255, 250, 235, uni(1.1, 1.7), 1.0);
+    push(x, y, z, 255, 244, 238, uni(1.1, 1.7), 1.0);
   }
 }
 
@@ -562,7 +562,7 @@ function initGL() {
   gl.uniform1f(U.gain, CFG.GAIN);
   gl.uniform1f(U.morph, CAM.morph);
 
-  gl.clearColor(0.008, 0.016, 0.039, 1);
+  gl.clearColor(0.055, 0.020, 0.030, 1);
   gl.disable(gl.DEPTH_TEST);
   gl.enable(gl.BLEND);
 
@@ -700,18 +700,19 @@ function project(x, y, z) {
 const GIFTS = (() => {
   const list = [];
   const colors = [
-    ['#c8392f', '#8e1f19', '#e8c063'],
-    ['#e8c063', '#b8913a', '#c8392f'],
-    ['#efe1c4', '#c9b89a', '#c8392f'],
-    ['#1f4f8a', '#123a68', '#e8c063'],
-    ['#a5322b', '#731c17', '#f2d9a0']
+    ['#d9536b', '#a83550', '#f6d7b0'],
+    ['#f3c0d2', '#cf92aa', '#c9435f'],
+    ['#f7e7d8', '#d6bfae', '#d9536b'],
+    ['#c8415c', '#8f2b40', '#f8e2bf'],
+    ['#e9d3a8', '#bfa87f', '#c8415c'],
+    ['#f0a8bf', '#c97e9a', '#fff0dd']
   ];
-  for (let i = 0; i < 9; i++) {
-    const th = i * 2.39996 + uni(-0.3, 0.3);
-    const rad = uni(4.2, 6.4);
+  for (let i = 0; i < 32; i++) {
+    const th = i * 2.39996 + uni(-0.35, 0.35);
+    const rad = uni(4.4, 7.8);
     list.push({
       x: Math.cos(th) * rad, z: Math.sin(th) * rad,
-      size: uni(0.55, 0.95),
+      size: uni(0.34, 0.62),
       color: colors[Math.floor(Math.random() * colors.length)],
       ph: rnd() * TAU
     });
@@ -771,6 +772,81 @@ function drawGift(x, y, size, color) {
   ctx.restore();
 }
 
+/* 树上的迷你圣诞树挂饰 */
+const MINIS = (() => {
+  const list = [];
+  for (let i = 0; i < 42; i++) {
+    const h = uni(0.06, 0.58);
+    const th = i * 2.39996 + uni(-0.5, 0.5);
+    const r = radiusAt(h) * uni(0.92, 1.02);
+    list.push({
+      x: Math.cos(th) * r, z: Math.sin(th) * r,
+      y: CFG.TREE_HEIGHT * h + 0.3,
+      size: uni(0.28, 0.48),
+      ph: rnd() * TAU
+    });
+  }
+  return list;
+})();
+
+function drawMiniTree(x, y, w, alpha) {
+  const h = w * 1.3;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+
+  // 树的辉光
+  ctx.shadowColor = 'rgba(255, 214, 232, .55)';
+  ctx.shadowBlur = w * 0.7;
+
+  const tiers = [[1.0, -0.55, -0.02], [0.74, -0.82, -0.30], [0.48, -1.02, -0.56]];
+  for (let i = 0; i < tiers.length; i++) {
+    const [tw, yTop, yBot] = tiers[i];
+    const bw = w * tw;
+    const g = ctx.createLinearGradient(0, h * yTop, 0, h * yBot);
+    g.addColorStop(0, i === 0 ? '#a8d3b4' : (i === 1 ? '#8fc0a0' : '#a9d6b8'));
+    g.addColorStop(1, '#5f8f74');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, h * yTop);
+    ctx.lineTo(-bw / 2, h * yBot);
+    ctx.lineTo(bw / 2, h * yBot);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // 树干
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#8a6b52';
+  ctx.fillRect(-w * 0.055, -h * 0.05, w * 0.11, h * 0.12);
+
+  // 小彩灯
+  ctx.fillStyle = 'rgba(255, 232, 190, .95)';
+  const dots = [[-0.34, -0.34], [0.30, -0.44], [-0.12, -0.66], [0.20, -0.78], [0, -0.92], [0.42, -0.14], [-0.46, -0.10]];
+  for (const [dx, dy] of dots) {
+    ctx.beginPath();
+    ctx.arc(dx * w, dy * h, Math.max(1.2, w * 0.055), 0, TAU);
+    ctx.fill();
+  }
+
+  // 顶星
+  ctx.translate(0, h * -1.04);
+  ctx.fillStyle = 'rgba(255, 240, 205, .95)';
+  ctx.shadowColor = 'rgba(255, 220, 170, .9)';
+  ctx.shadowBlur = w * 0.8;
+  ctx.beginPath();
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2;
+    const rr = k % 2 === 0 ? w * 0.26 : w * 0.1;
+    ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr * 0.6);
+    ctx.lineTo(Math.cos(a + Math.PI / 4) * rr * 0.4, Math.sin(a + Math.PI / 4) * rr * 0.4);
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
 function drawFx(now, dt) {
   ctx.clearRect(0, 0, fxW, fxH);
   const t = now / 1000;
@@ -784,21 +860,38 @@ function drawFx(now, dt) {
     ctx.scale(1, 0.32);
 
     const g = ctx.createRadialGradient(0, 0, R * 0.15, 0, 0, R * 1.5);
-    g.addColorStop(0, 'rgba(150,195,255,.16)');
-    g.addColorStop(0.55, 'rgba(120,170,255,.07)');
-    g.addColorStop(1, 'rgba(100,150,255,0)');
+    g.addColorStop(0, 'rgba(255,190,210,.16)');
+    g.addColorStop(0.55, 'rgba(240,150,180,.07)');
+    g.addColorStop(1, 'rgba(230,140,170,0)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(0, 0, R * 1.5, 0, TAU); ctx.fill();
 
-    ctx.shadowColor = 'rgba(255,224,170,.65)';
+    ctx.shadowColor = 'rgba(255,206,224,.65)';
     ctx.shadowBlur = R * 0.10;
-    ctx.strokeStyle = 'rgba(255,232,190,.55)';
+    ctx.strokeStyle = 'rgba(255,224,236,.55)';
     ctx.lineWidth = Math.max(1, R * 0.012);
     ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
     ctx.shadowBlur = R * 0.22;
-    ctx.strokeStyle = 'rgba(255,240,215,.28)';
+    ctx.strokeStyle = 'rgba(255,236,244,.28)';
     ctx.beginPath(); ctx.arc(0, 0, R * 0.995, 0, TAU); ctx.stroke();
     ctx.restore();
+  }
+
+  /* 树上的迷你圣诞树（远的先画） */
+  const minis = [];
+  for (const m of MINIS) {
+    const y = m.y + Math.sin(t * 0.8 + m.ph) * 0.03;
+    const p = project(m.x, y, m.z);
+    if (p.zp <= 1.0) continue;
+    if (p.sy > fxH * 0.88 || p.sy < -40) continue;
+    const size = p.f * m.size;
+    if (size < 4) continue;
+    minis.push({ p, size });
+  }
+  minis.sort((a, b) => b.p.zp - a.p.zp);
+  for (const o of minis) {
+    const behind = o.p.zp > CFG.CAM_DIST + 0.2;
+    drawMiniTree(o.p.sx, o.p.sy, o.size, behind ? 0.34 : 1.0);
   }
 
   /* 礼物盒 */
@@ -809,8 +902,8 @@ function drawFx(now, dt) {
     if (p.sy > fxH * 0.86) continue;
     const behind = p.zp > CFG.CAM_DIST + 0.2;
     const scale = p.f * gift.size;
-    if (scale < 3) continue;
-    ctx.globalAlpha = behind ? 0.30 : 1;
+    if (scale < 4) continue;
+    ctx.globalAlpha = behind ? 0.42 : 1;
     ctx.shadowColor = 'rgba(255,190,120,.45)';
     ctx.shadowBlur = scale * 0.6;
     drawGift(p.sx, p.sy, scale * 1.5, gift.color);
@@ -830,9 +923,9 @@ function drawFx(now, dt) {
 
       const g = ctx.createRadialGradient(sp.sx, sp.sy, 0, sp.sx, sp.sy, r);
       g.addColorStop(0, 'rgba(255,255,255,.95)');
-      g.addColorStop(0.16, 'rgba(255,248,225,.6)');
-      g.addColorStop(0.42, 'rgba(255,225,170,.18)');
-      g.addColorStop(1, 'rgba(255,210,140,0)');
+      g.addColorStop(0.16, 'rgba(255,232,240,.6)');
+      g.addColorStop(0.42, 'rgba(255,196,214,.18)');
+      g.addColorStop(1, 'rgba(255,180,205,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(sp.sx, sp.sy, r, 0, TAU); ctx.fill();
 
